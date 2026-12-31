@@ -34,3 +34,9 @@ if bashio::config.has_value 'grafana_ingress_user'; then
     grafana_user=$(bashio::config 'grafana_ingress_user')
 fi
 sed -i "s/%%grafana_user%%/${grafana_user}/g" /etc/nginx/servers/ingress.conf
+
+# NGINX doesn't start if it has to listen on IPv6 while the kernel lacks it
+if ! bashio::fs.file_exists '/proc/net/if_inet6'; then
+    find /etc/nginx/servers -type f -name '*.conf' \
+        -exec sed -i '/listen \[::\]/d' {} +
+fi
