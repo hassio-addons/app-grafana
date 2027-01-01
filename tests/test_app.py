@@ -1,7 +1,7 @@
 """Tests for Grafana."""
 
 from pytest_homeassistant_app import App, OpenPage
-from pytest_homeassistant_app.basics import *  # noqa: F403
+from pytest_homeassistant_app.basics import *
 
 
 async def test_works_in_a_browser(shared_app: App, open_page: OpenPage) -> None:

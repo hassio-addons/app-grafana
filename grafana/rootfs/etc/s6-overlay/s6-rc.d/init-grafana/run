@@ -19,13 +19,13 @@ ln -s "/homeassistant" "/config" \
 log_level="Info"
 if bashio::config.exists 'log_level'; then
     case "$(bashio::string.lower "$(bashio::config 'log_level')")" in
-        all|trace)
+        all | trace)
             log_level="Trace"
             ;;
         debug)
             log_level="Debug"
             ;;
-        info|notice)
+        info | notice)
             log_level="Info"
             ;;
         warning)
@@ -34,7 +34,7 @@ if bashio::config.exists 'log_level'; then
         error)
             log_level="Error"
             ;;
-        fatal|off)
+        fatal | off)
             log_level="Critical"
             ;;
     esac
@@ -45,7 +45,7 @@ sed -i "s/level = Info/level = ${log_level}/g" "${CONFIG}"
 if ! bashio::fs.file_exists "/data/secret"; then
     echo "${SUPERVISOR_TOKEN}" > /data/secret
 fi
-secret=$(</data/secret)
+secret=$(< /data/secret)
 sed -i "s/secret_key.*/secret_key = ${secret}/g" "${CONFIG}"
 
 ingress_entry=$(bashio::app.ingress_entry)
