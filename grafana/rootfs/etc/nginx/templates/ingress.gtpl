@@ -3,7 +3,7 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
-    proxy_set_header X-WEBAUTH-USER %%grafana_user%%;
+    proxy_set_header X-WEBAUTH-USER "{{ .grafana_user }}";
 
     # Home Assistant compresses for the browser, and would unpack this first.
     gzip off;
