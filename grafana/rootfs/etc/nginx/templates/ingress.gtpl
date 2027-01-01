@@ -9,9 +9,12 @@ server {
     gzip off;
 
     location / {
+        # The health check of this app
         allow   127.0.0.1;
+
         allow   172.30.32.2;
         deny    all;
+
         proxy_pass http://backend;
     }
 }
