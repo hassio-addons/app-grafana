@@ -68,6 +68,29 @@ more severe level, e.g., `debug` also shows `info` messages. By default,
 the `log_level` is set to `info`, which is the recommended setting unless
 you are troubleshooting.
 
+### Option: `ssl`
+
+Enables/Disables SSL (HTTPS) on the web interface. Set it `true` to enable it,
+`false` otherwise.
+
+**Note**: _The SSL settings only apply to direct access and have no effect on the
+Ingress service._
+
+### Option: `certfile`
+
+The certificate file to use for SSL.
+
+**Note**: _The file MUST be stored in `/ssl/`, which is the default_
+
+A renewed certificate, like the ones from Let's Encrypt, is used within an hour.
+There is no need to restart the app for that.
+
+### Option: `keyfile`
+
+The private key file to use for SSL.
+
+**Note**: _The file MUST be stored in `/ssl/`, which is the default_
+
 ### Option: `grafana_ingress_user`
 
 When using Ingress, Grafana automatically logs in with the `admin` user by
